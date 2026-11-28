@@ -242,10 +242,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 261951291}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 89457367c308c44c184e9969d0493020, type: 3}
+  m_Script: {fileID: 11500000, guid: f3b31098c0c4f44b38a98336d68a767c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackgroundScroll
-  scrollSpeed: 2
+  scrollSpeed: 0.2
   meshRenderer: {fileID: 261951293}
 --- !u!1 &519420028
 GameObject:
@@ -396,6 +396,7 @@ GameObject:
   - component: {fileID: 598462011}
   - component: {fileID: 598462010}
   - component: {fileID: 598462009}
+  - component: {fileID: 598462013}
   m_Layer: 0
   m_Name: Platform
   m_TagString: Untagged
@@ -497,6 +498,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &598462013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 598462008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3b31098c0c4f44b38a98336d68a767c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BackgroundScroll
+  scrollSpeed: 0.8
+  meshRenderer: {fileID: 598462010}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -724,10 +739,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1914323994}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 89457367c308c44c184e9969d0493020, type: 3}
+  m_Script: {fileID: 11500000, guid: f3b31098c0c4f44b38a98336d68a767c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackgroundScroll
-  scrollSpeed: 1
+  scrollSpeed: 0.1
   meshRenderer: {fileID: 1914323996}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
