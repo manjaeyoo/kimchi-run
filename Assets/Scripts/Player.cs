@@ -3,11 +3,13 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
+    private static readonly int StateHash = Animator.StringToHash("state");
     [Header("Settings")]
     public float jumpForce;
 
     [Header("References")]
     public Rigidbody2D playerRigidbody;
+    public Animator playerAnimator;
 
     private InputAction jumpAction;
 
@@ -37,6 +39,7 @@ public class Player : MonoBehaviour
         {
             playerRigidbody.AddForceY(jumpForce, ForceMode2D.Impulse);
             isGrounded = false;
+            playerAnimator.SetInteger(StateHash, 1);
         }
     }
 
@@ -44,6 +47,10 @@ public class Player : MonoBehaviour
     {
         if (collision.gameObject.name == "Platform")
         {
+            if (!isGrounded)
+            {
+                playerAnimator.SetInteger(StateHash, 2);
+            }
             isGrounded = true;
         }
     }
