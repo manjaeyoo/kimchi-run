@@ -15,18 +15,6 @@ public class Player : MonoBehaviour
 
     private bool isGrounded = true;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     void Awake() => jumpAction = InputSystem.actions.FindAction("Jump");
 
     void OnEnable() => jumpAction.performed += OnJump;
