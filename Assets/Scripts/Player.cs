@@ -8,12 +8,16 @@ public class Player : MonoBehaviour
     public float jumpForce;
 
     [Header("References")]
-    public Rigidbody2D playerRigidbody;
-    public Animator playerAnimator;
+    public Rigidbody2D rigidbody;
+    public Animator animator;
+    public BoxCollider2D playerCollider;
 
     private InputAction jumpAction;
 
     private bool isGrounded = true;
+
+    private int lives = 3;
+    private bool isInvincible = false;
 
     void Awake() => jumpAction = InputSystem.actions.FindAction("Jump");
 
@@ -25,9 +29,9 @@ public class Player : MonoBehaviour
     {
         if (isGrounded)
         {
-            playerRigidbody.AddForceY(jumpForce, ForceMode2D.Impulse);
+            rigidbody.AddForceY(jumpForce, ForceMode2D.Impulse);
             isGrounded = false;
-            playerAnimator.SetInteger(StateHash, 1);
+            animator.SetInteger(StateHash, 1);
         }
     }
 
@@ -37,9 +41,64 @@ public class Player : MonoBehaviour
         {
             if (!isGrounded)
             {
-                playerAnimator.SetInteger(StateHash, 2);
+                animator.SetInteger(StateHash, 2);
             }
             isGrounded = true;
         }
+    }
+
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("enemy"))
+        {
+            Destroy(collision.gameObject);
+            if (!isInvincible)
+            {
+                Hit();
+            }
+        }
+        else if (collision.gameObject.CompareTag("food"))
+        {
+            Destroy(collision.gameObject);
+            Heal();
+        }
+        else if (collision.gameObject.CompareTag("golden"))
+        {
+            Destroy(collision.gameObject);
+            StartInvinsible();
+        }
+    }
+
+    private void Hit()
+    {
+        lives--;
+        if (lives == 0)
+        {
+            KillPlayer();
+        }
+    }
+
+    private void Heal()
+    {
+        lives = Mathf.Min(3, lives + 1);
+    }
+
+    private void StartInvinsible()
+    {
+        isInvincible = true;
+        CancelInvoke(nameof(StopInvinsible));
+        Invoke(nameof(StopInvinsible), 5f);
+    }
+
+    private void StopInvinsible()
+    {
+        isInvincible = false;
+    }
+
+    private void KillPlayer()
+    {
+        playerCollider.enabled = false;
+        animator.enabled = false;
+        rigidbody.AddForceY(jumpForce, ForceMode2D.Impulse);
     }
 }
